@@ -1,0 +1,9 @@
+# No metas archivos locales de Windows en el build de la imagen.
+mediamtx.exe
+auto.crt
+auto.key
+LICENSE
+*.log
+README.md
+docker-compose.yml
+.git

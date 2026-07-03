@@ -1,0 +1,15 @@
+# docker-compose para PROBAR EN LOCAL antes de desplegar en Railway.
+# En Railway NO se usa este archivo (Railway construye el Dockerfile directamente).
+
+services:
+  mediamtx:
+    build: .
+    # Alternativa sin Dockerfile (imagen directa + config montada):
+    # image: bluenviron/mediamtx:latest
+    # volumes:
+    #   - ./mediamtx.yml:/mediamtx.yml
+    ports:
+      - "1935:1935"   # RTMP  -> publicar/leer en rtmp://localhost:1935/...
+      - "8888:8888"   # HLS    -> http://localhost:8888/<path>/index.m3u8
+      - "9997:9997"   # API    -> http://localhost:9997/v3/paths/list
+    restart: unless-stopped

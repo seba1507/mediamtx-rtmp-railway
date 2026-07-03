@@ -1,0 +1,62 @@
+###############################################
+# MediaMTX - configuración mínima para RTMP
+# Objetivo: recibir y reenviar RTMP (Insta360 "360 Live")
+# Sin autenticación (solo prueba técnica)
+###############################################
+
+###############################################
+# Logs (visibles en Railway por stdout)
+###############################################
+
+# Nivel de log: error, warn, info, debug
+# "debug" ayuda al diagnóstico rápido de publishers/readers.
+logLevel: debug
+
+# Enviar logs a stdout para que aparezcan en los logs de Railway.
+logDestinations: [stdout]
+
+###############################################
+# API interna (opcional, cómoda para chequear estado)
+###############################################
+api: yes
+apiAddress: :9997
+
+###############################################
+# RTMP  (puerto interno 1935)
+###############################################
+
+# Habilita el servidor RTMP.
+rtmp: yes
+# Dirección de escucha RTMP.
+rtmpAddress: :1935
+# Sin cifrado (RTMP plano). La app Insta360 publica en rtmp:// normal.
+rtmpEncryption: "no"
+
+###############################################
+# HLS  (puerto interno 8888) - opcional, para debug
+###############################################
+
+# Habilita HLS para ver el stream por navegador/VLC vía HTTP.
+hls: yes
+# Dirección de escucha HLS (HTTP).
+hlsAddress: :8888
+# CORS abierto para abrir el .m3u8 desde cualquier origen (debug).
+hlsAllowOrigins: ['*']
+# Variante mpegts = máxima compatibilidad con VLC/OBS (no low-latency).
+hlsVariant: mpegts
+
+###############################################
+# Protocolos que NO necesitamos: desactivados
+###############################################
+rtsp: no
+webrtc: no
+srt: no
+
+###############################################
+# Paths
+# "all_others" = catch-all: CUALQUIER path es válido y dinámico.
+# source: publisher = el stream lo aporta quien publica (Insta360 / OBS).
+###############################################
+paths:
+  all_others:
+    source: publisher

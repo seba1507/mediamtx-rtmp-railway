@@ -1,0 +1,7 @@
+# Binario local de MediaMTX para Windows (no se necesita en el repo/deploy).
+mediamtx.exe
+# Certificados autogenerados por el binario local.
+auto.crt
+auto.key
+# Logs
+*.log
